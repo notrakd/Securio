@@ -1,8 +1,18 @@
 body {
+    background-image: none;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
     background-image:
         radial-gradient(circle at 85% 20%, #DB3996 0%, rgba(219, 57, 150, 0) 35%),
         radial-gradient(circle at 10% 90%, rgba(252, 255, 255, 0.45) 0%, rgba(252, 255, 255, 0) 40%),
         linear-gradient(135deg, #0593C6 0%, #A9DBEE 100%);
+    transform: translateZ(0);
+    pointer-events: none;
 }
 
 .page {
@@ -40,8 +50,41 @@ body {
     overflow-wrap: anywhere;
 }
 
-.page-head {
-    margin-bottom: 64px;
+/* #МАТОВОЕ СТЕКЛО!!!!!!!!!! */
+.page-head,
+.info-block,
+.trainer {
+    position: relative;
+    margin-bottom: 28px;
+    padding: 44px 48px;
+    overflow: hidden;
+    background-color: rgba(252, 255, 255, 0.16);
+    background-image:
+        linear-gradient(135deg, rgba(252, 255, 255, 0.3) 0%, rgba(252, 255, 255, 0.06) 55%, rgba(252, 255, 255, 0.12) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+    border: 1px solid rgba(252, 255, 255, 0.5);
+    border-radius: 6px;
+    box-shadow:
+        0 8px 24px rgba(11, 58, 79, 0.18),
+        inset 0 1px 0 rgba(252, 255, 255, 0.7),
+        inset 0 0 0 1px rgba(252, 255, 255, 0.08);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    transform: translateZ(0);
+}
+
+/* #МАТОВОЕ СТЕКЛО!!!!!!!!!! */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .page-head,
+    .info-block,
+    .trainer {
+        background-color: rgba(5, 147, 198, 0.6);
+    }
+}
+
+.page-head > :last-child,
+.info-block > :last-child {
+    margin-bottom: 0;
 }
 
 .page-head .prompt {
@@ -52,9 +95,9 @@ body {
     margin-bottom: 24px;
     font-family: "Russo One", Arial, sans-serif;
     font-weight: 400;
-    font-size: 60px;
+    font-size: clamp(22px, 4vw, 46px);
     line-height: 1.1;
-    letter-spacing: 4px;
+    letter-spacing: 3px;
     color: #FCFFFF;
 }
 
@@ -63,7 +106,7 @@ body {
     white-space: nowrap;
     vertical-align: bottom;
     clip-path: inset(0 100% 0 0);
-    animation: typing 1.44s steps(18, end) 0.2s forwards;
+    animation: typing 2s steps(18, end) 0.2s forwards;
 }
 
 @keyframes typing {
@@ -74,12 +117,6 @@ body {
 
 .lead {
     font-size: 21px;
-}
-
-.info-block,
-.trainer {
-    padding: 56px 0;
-    border-top: 1px solid rgba(252, 255, 255, 0.4);
 }
 
 .block-title {
@@ -235,13 +272,14 @@ body {
 .next-section {
     display: flex;
     justify-content: flex-end;
-    padding: 32px 0 16px;
-    border-top: 1px solid rgba(252, 255, 255, 0.4);
+    padding: 12px 0 16px;
 }
 
 @media (max-width: 900px) {
-    .page-title {
-        font-size: 42px;
+    .page-title .typed {
+        white-space: normal;
+        clip-path: none;
+        animation: none;
     }
 }
 
@@ -255,9 +293,11 @@ body {
         font-size: 18px;
     }
 
+    .page-head,
     .info-block,
     .trainer {
-        padding: 40px 0;
+        margin-bottom: 20px;
+        padding: 28px 20px;
     }
 
     .sign-title {
