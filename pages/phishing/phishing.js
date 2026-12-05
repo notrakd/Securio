@@ -20,7 +20,7 @@ class Message {
     }
 
     getType() {
-        return "Сообщение";
+        return "Повідомлення";
     }
 
     render() {
@@ -33,7 +33,7 @@ class Message {
 
 class EmailMessage extends Message {
     getType() {
-        return "Письмо";
+        return "Лист";
     }
 }
 
@@ -45,7 +45,7 @@ class SmsMessage extends Message {
 
 class ChatMessage extends Message {
     getType() {
-        return "Мессенджер";
+        return "Месенджер";
     }
 }
 
@@ -77,13 +77,13 @@ class PhishingTrainer {
     showMessage() {
         let message = this.#messages[this.#index];
 
-        this.#root.innerHTML = `<p class="trainer-counter">> Сообщение ${this.#index + 1} из ${this.#messages.length}</p>`;
+        this.#root.innerHTML = `<p class="trainer-counter">> Повідомлення ${this.#index + 1} из ${this.#messages.length}</p>`;
         this.#root.append(message.render());
 
-        this.createButton("НАСТОЯЩЕЕ", function () {
+        this.createButton("СПРАВЖНЄ", function () {
             trainer.answer(false);
         });
-        this.createButton("ФИШИНГ", function () {
+        this.createButton("ФІШИНГ", function () {
             trainer.answer(true);
         });
     }
@@ -91,11 +91,11 @@ class PhishingTrainer {
     answer(userSaysPhishing) {
         let trainer = this;
         let message = this.#messages[this.#index];
-        let result = "[X] Ошибка!";
+        let result = "[X] Помилка!";
 
         if (userSaysPhishing === message.IsPhishing) {
             this.#score++;
-            result = "[OK] Верно!";
+            result = "[OK] Правильно!";
         }
 
         for (const button of this.#root.querySelectorAll("button")) {
@@ -107,7 +107,7 @@ class PhishingTrainer {
         feedback.innerHTML = `<p class="feedback-result">${result}</p><p class="feedback-explanation">${message.Explanation}</p>`;
         this.#root.append(feedback);
 
-        this.createButton("Дальше →", function () {
+        this.createButton("Далі →", function () {
             trainer.next();
         });
     }
@@ -125,7 +125,7 @@ class PhishingTrainer {
         let trainer = this;
         this.#root.innerHTML = `<p class="trainer-result">> Результат: ${this.#score} из ${this.#messages.length}</p>`;
 
-        this.createButton("Пройти ещё раз", function () {
+        this.createButton("Пройти ще раз", function () {
             trainer.start();
         });
     }
@@ -133,20 +133,20 @@ class PhishingTrainer {
 
 let messages = [
     new SmsMessage("+380 67 ***-**-41",
-        "Привет, это Саша! Тебе пришёл код, я случайно ввёл твой номер. Скинь его, очень срочно!",
-        true, "Фишинг: просят код из SMS и торопят. Код нельзя сообщать никому."),
+        "Привіт, це Саша! Тобі прийшов код, я випадково ввів твій номер. Скинь його, дуже терміново!",
+        true, "Фішинг: просять код з SMS і квапять. Код не можна повідомляти нікому."),
     new EmailMessage("no-reply@accounts.google.com",
-        "В ваш аккаунт выполнен вход с нового устройства. Если это были не вы, проверьте настройки аккаунта.",
-        false, "Настоящее: адрес google.com, нет ссылок и просьб ввести пароль."),
+        "У ваш акаунт виконано вхід з нового пристрою. Якщо це були не ви, перевірте налаштування акаунта.",
+        false, "Справжнє: адреса google.com, немає посилань і прохань ввести пароль."),
     new ChatMessage("FreeNitro_Bot",
-        "Тебе подарили Discord Nitro! Забери до конца дня: discord-gifts.net/claim",
-        true, "Фишинг: «подарок» от незнакомца, срочность и поддельный адрес вместо discord.com."),
+        "Тобі подарували Discord Nitro! Забери до кінця дня: discord-gifts.net/claim",
+        true, "Фішинг: «подарунок» від незнайомця, терміновість і підроблена адреса замість discord.com."),
     new ChatMessage("Мама",
-        "Не забудь, в 17:00 тренировка. Ужин в холодильнике.",
-        false, "Настоящее: знакомый контакт, нет ссылок, просьб о деньгах или кодах."),
+        "Не забудь, о 17:00 тренування. Вечеря в холодильнику.",
+        false, "Справжнє: знайомий контакт, немає посилань, прохань про гроші чи коди."),
     new SmsMessage("+380 93 ***-**-07",
-        "Вы выиграли iPhone! Оплатите доставку 150 грн",
-        true, "Фишинг: «ты выиграл», просят деньги и дают сокращённую ссылку.")
+        "Ви виграли iPhone! Оплатіть доставку 150 грн",
+        true, "Фішинг: «ти виграв», просять гроші і дають скорочене посилання.")
 ];
 
 let trainer = new PhishingTrainer(document.querySelector("#trainer-root"), messages);

@@ -263,7 +263,7 @@ body::before {
 }
 
 .window-body:empty::before {
-    content: "> загрузка тренажёра_";
+    content: "> завантаження тренажера_";
     font-family: "JetBrains Mono", monospace;
     font-weight: 700;
     color: #0593C6;

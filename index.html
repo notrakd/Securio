@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-     <title>Securio — цифровая безопасность подростка</title>
+     <title>Securio – цифрова безпека підлітка</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono:wght@700&family=Russo+One&display=swap" rel="stylesheet">
@@ -17,57 +17,56 @@
             <header class="header">
                 <a href="index.html" class="logo">SECURIO</a>
                 <nav class="nav">
-                    <a href="index.html" class="nav-link active">Главная</a>
-                    <a href="passwords.html" class="nav-link">Пароли</a>
-                    <a href="phishing.html" class="nav-link">Фишинг</a>
-                    <a href="social.html" class="nav-link">Соцсети</a>
-                    <a href="bullying.html" class="nav-link">Кибербуллинг</a>
+                    <a href="index.html" class="nav-link active">Головна</a>
+                    <a href="pages/passwords/passwords.html" class="nav-link">Паролі</a>
+                    <a href="pages/phishing/phishing.html" class="nav-link">Фішинг</a>
+                    <a href="pages/social/social.html" class="nav-link">Соцмережі</a>
+                    <a href="pages/bullying/bullying.html" class="nav-link">Кібербулінг</a>
                 </nav>
             </header>
 
             <main class="hero">
                 <div class="hero-text">
-                    <p class="prompt">// цифровая безопасность подростка</p>
+                    <p class="prompt">// цифрова безпека підлітка</p>
                     <h1 class="title" aria-label="SECURIO">
                         <span class="letter">S</span><span class="letter">E</span><span class="letter">C</span><span class="letter">U</span><span class="letter">R</span><span class="letter">I</span><span class="letter">O</span>
                     </h1>
-                    <p class="description">Как защитить пароли, распознать мошенников и не оставить в сети лишнего — коротко, понятно и с проверкой на практике.</p>
-                    <a href="passwords.html" class="button">Начать</a>
+                    <p class="description">Як захистити паролі, розпізнати шахраїв і не залишити в мережі зайвого – коротко, зрозуміло і з перевіркою на практиці.</p>
+                    <a href="pages/passwords/passwords.html" class="button">Почати</a>
                 </div>
 
 
             </main>
 
             <section class="sections">
-                <a href="passwords.html" class="card">
+                <a href="pages/passwords/passwords.html" class="card">
                     <span class="card-number">01</span>
-                    <h2 class="card-title">Пароли и защита</h2>
-                    <p class="card-text">Надёжный пароль, 2FA и терминал проверки.</p>
+                    <h2 class="card-title">Паролі та захист</h2>
+                    <p class="card-text">Надійний пароль, 2FA і термінал перевірки.</p>
                 </a>
-                <a href="phishing.html" class="card">
+                <a href="pages/phishing/phishing.html" class="card">
                     <span class="card-number">02</span>
-                    <h2 class="card-title">Фишинг и мошенники</h2>
-                    <p class="card-text">Фейковые ссылки, «розыгрыши» и коды из SMS.</p>
+                    <h2 class="card-title">Фішинг і шахраї</h2>
+                    <p class="card-text">Фейкові посилання, «розіграші» та коди з SMS.</p>
                 </a>
-                <a href="social.html" class="card">
+                <a href="pages/social/social.html" class="card">
                     <span class="card-number">03</span>
-                    <h2 class="card-title">Соцсети и цифровой след</h2>
-                    <p class="card-text">Что не выкладывать и как настроить приватность.</p>
+                    <h2 class="card-title">Соцмережі та цифровий слід</h2>
+                    <p class="card-text">Що не викладати і як налаштувати приватність.</p>
                 </a>
-                <a href="bullying.html" class="card">
+                <a href="pages/bullying/bullying.html" class="card">
                     <span class="card-number">04</span>
-                    <h2 class="card-title">Кибербуллинг и помощь</h2>
-                    <p class="card-text">Что делать при травле, взломе и шантаже.</p>
+                    <h2 class="card-title">Кібербулінг і допомога</h2>
+                    <p class="card-text">Що робити при цькуванні, зламі та шантажі.</p>
                 </a>
 
             </section>
         </div>
          <div id="bg">
-            <div class="loading-text">Загрузка...</div>
+            <div class="loading-text">Завантаження...</div>
         </div>
     </body>
 
-<div id="bg"></div>
     <script>
     //матрица
         const bg = document.getElementById("bg");
@@ -112,7 +111,7 @@
                 document.body.style.overflow = "auto";
             }, 700);
 
-        }, 2500);
+        }, 250000);
     }
     //плавающее пятно
         const root = document.body;
