@@ -71,48 +71,51 @@
     //матрица
         const bg = document.getElementById("bg");
         const page = document.querySelector(".page");
-        var timer = 1500;
+        const LOADING_TIME = 2500; // мс, сколько показывать загрузку
 
-        for(let i = 0; i < 100; i++){
+        // все потоки собираем в один фрагмент и вставляем разом
+        const fragment = document.createDocumentFragment();
 
+        for (let i = 0; i < 100; i++) {
             const stream = document.createElement("div");
-
             stream.className = "stream";
 
             let text = "";
-
-            for(let j = 0; j < 30; j++){
+            for (let j = 0; j < 30; j++) {
                 text += Math.round(Math.random());
             }
+            stream.textContent = text;
 
-        stream.textContent = text;
+            stream.style.left = Math.random() * 100 + "%";
+            stream.style.top = -Math.random() * 2000 + "px";
+            stream.style.color = Math.random() > 0.5 ? "#0055ff" : "#e100ff";
+            stream.style.animationDuration = 1.5 + Math.random() * 2 + "s";
 
-        stream.style.left = Math.random()*100 + "%";
-        stream.style.top = -Math.random() * 2000 + "px";
-        stream.style.color =
-            Math.random()>0.5 ? "#0055ff" : "#e100ff";
+            fragment.appendChild(stream);
+        }
+        bg.appendChild(fragment);
 
-        stream.style.animationDuration =
-            1.5 + Math.random()*2 + "s";
+        //скрыть матрицу и полностью её удалить, чтобы она не работала в фоне
+        let matrixClosed = false;
+        function closeMatrix() {
+            if (matrixClosed) return;
+            matrixClosed = true;
+            clearTimeout(autoCloseTimer);
+            document.removeEventListener("click", closeMatrix);
 
-        bg.appendChild(stream);
-    //скип загрузки
-        document.onclick = function(){
-            bg.classList.add("hidden");
-            page.classList.remove("page-hidden");
-        };
-
-        setTimeout(() => {
             bg.classList.add("hidden");
             page.classList.remove("page-hidden");
 
             setTimeout(() => {
-                bg.style.display = "none";
+                bg.remove();
                 document.body.style.overflow = "auto";
             }, 700);
+        }
 
-        }, 250000);
-    }
+    //скип загрузки
+        document.addEventListener("click", closeMatrix);
+        const autoCloseTimer = setTimeout(closeMatrix, LOADING_TIME);
+
     //плавающее пятно
         const root = document.body;
 
