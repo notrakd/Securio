@@ -1,3 +1,13 @@
+/* Масштаб всего сайта: все размеры в rem, поэтому достаточно менять font-size у html.
+   До 1600px ширины: 16px (телефоны, планшеты, ноутбуки).
+   Дальше плавно растёт: 1920px ≈ 18px (большие мониторы, ТВ 55-60" в браузере),
+   2560px ≈ 23px, 3840px (4K) ≈ 33px. */
+html {
+    font-size: clamp(16px, calc(4px + 0.75vw), 48px);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
 #bg {
     position: fixed;
     inset: 0;
@@ -12,9 +22,9 @@
 
 .stream{
     position:absolute;
-    top:-100px;
+    top:-6.25rem;
     font-family:monospace;
-    font-size:24px;
+    font-size:1.5rem;
     writing-mode:vertical-rl;
     opacity:.3;
     animation:fall linear infinite;
@@ -29,7 +39,7 @@
     justify-content: center;
     font-family: "IBM Plex Sans", monospace;
     font-weight: 700;
-    font-size: clamp(24px, 5vw, 48px);
+    font-size: clamp(1.5rem, 5vw, 3rem);
     letter-spacing: 2px;
     color: #FCFFFF;
 }
@@ -55,7 +65,7 @@ body {
 
     min-height: 100vh;
     font-family: "IBM Plex Sans", Arial, sans-serif;
-    font-size: 17px;
+    font-size: 1.0625rem;
     line-height: 1.6;
     color: #FCFFFF;
     background-color: #0593C6;
@@ -71,7 +81,7 @@ body {
     flex-direction: column;
     width: 100%;
     min-height: 100vh;
-    padding: 24px 5% 48px;
+    padding: 1.5rem 5% 3rem;
 
     opacity: 1;
     transition: opacity 0.7s ease;
@@ -86,12 +96,12 @@ body {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 1.25rem;
 }
 
 .logo {
     font-family: "Russo One", Arial, sans-serif;
-    font-size: 24px;
+    font-size: 1.5rem;
     letter-spacing: 2px;
     color: #FCFFFF;
     text-decoration: none;
@@ -100,19 +110,19 @@ body {
 .nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    padding: 6px;
+    gap: 0.375rem;
+    padding: 0.375rem;
     background-color: rgba(252, 255, 255, 0.2);
     border: 1px solid rgba(252, 255, 255, 0.4);
-    border-radius: 999px;
+    border-radius: 62.4375rem;
 }
 
 .nav-link {
-    padding: 6px 14px;
-    font-size: 15px;
+    padding: 0.375rem 0.875rem;
+    font-size: 0.9375rem;
     color: #FCFFFF;
     text-decoration: none;
-    border-radius: 999px;
+    border-radius: 62.4375rem;
     transition: background-color 0.2s;
 }
 
@@ -129,46 +139,46 @@ body {
     justify-content: center;
     align-items: center;
     flex: 1;
-    gap: 40px;
-    padding: 60px 0 40px;
+    gap: 2.5rem;
+    padding: 3.75rem 0 2.5rem;
 }
 
 .hero-text {
-    max-width: 720px;
+    max-width: 45rem;
     text-align: center;
 }
 
 .prompt {
-    margin-bottom: 12px;
+    margin-bottom: 0.75rem;
     font-family: "JetBrains Mono", monospace;
     font-weight: 700;
-    font-size: 20px;
+    font-size: 1.25rem;
 }
 
 .title {
     font-family: "Russo One", Arial, sans-serif;
     font-weight: 400;
-    font-size: 120px;
+    font-size: 7.5rem;
     line-height: 1;
-    letter-spacing: 8px;
+    letter-spacing: 0.5rem;
 }
 
 .description {
-    max-width: 480px;
-    margin: 24px auto 32px;
-    font-size: 18px;
+    max-width: 30rem;
+    margin: 1.5rem auto 2rem;
+    font-size: 1.125rem;
 }
 
 .button {
     display: inline-block;
-    padding: 14px 36px;
+    padding: 0.875rem 2.25rem;
     font-family: "JetBrains Mono", monospace;
     font-weight: 700;
-    font-size: 18px;
+    font-size: 1.125rem;
     color: #0593C6;
     background-color: #FCFFFF;
     border: 2px solid #FCFFFF;
-    border-radius: 6px;
+    border-radius: 0.375rem;
     text-decoration: none;
     transition: background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.1s;
 }
@@ -177,7 +187,7 @@ body {
     color: #FCFFFF;
     background-color: #DB3996;
     border-color: #DB3996;
-    box-shadow: 0 0 18px rgba(219, 57, 150, 0.6);
+    box-shadow: 0 0 1.125rem rgba(219, 57, 150, 0.6);
 }
 
 .button:active {
@@ -191,44 +201,44 @@ body {
 .sections {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    padding-top: 32px;
+    gap: 1rem;
+    padding-top: 2rem;
 }
 
 .card {
     display: block;
-    padding: 20px;
+    padding: 1.25rem;
     color: #FCFFFF;
     text-decoration: none;
     background-color: rgba(5, 147, 198, 0.35);
     border: 1px solid rgba(252, 255, 255, 0.45);
-    border-radius: 6px;
+    border-radius: 0.375rem;
     transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 
 .card:hover {
     border-color: #FCFFFF;
-    box-shadow: 0 0 16px rgba(252, 255, 255, 0.5);
-    transform: translateY(-4px);
+    box-shadow: 0 0 1rem rgba(252, 255, 255, 0.5);
+    transform: translateY(-0.25rem);
 }
 
 .card-number {
     font-family: "JetBrains Mono", monospace;
     font-weight: 700;
-    font-size: 14px;
+    font-size: 0.875rem;
     color: #F3B3D1;
 }
 
 .card-title {
-    margin: 8px 0;
+    margin: 0.5rem 0;
     font-family: "JetBrains Mono", monospace;
     font-weight: 700;
-    font-size: 20px;
+    font-size: 1.25rem;
     line-height: 1.3;
 }
 
 .card-text {
-    font-size: 16px;
+    font-size: 1rem;
     color: #EEF8FC;
 }
 
@@ -239,7 +249,7 @@ body {
     }
 
     .title {
-        font-size: 64px;
+        font-size: 4rem;
     }
 
     .sections {
@@ -249,20 +259,62 @@ body {
 
 @media (max-width: 560px) {
     body {
-        font-size: 16px;
+        font-size: 1rem;
     }
 
     .header {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
+    }
+
+    /* меню на телефоне: на всю ширину, пункты по центру, без "таблетки" */
+    .nav {
+        justify-content: center;
+        border-radius: 1rem;
+    }
+
+    .nav-link {
+        padding: 0.375rem 0.75rem;
+    }
+
+    .hero {
+        padding: 2.5rem 0 1.5rem;
+    }
+
+    .prompt {
+        font-size: 1rem;
     }
 
     .title {
-        font-size: 44px;
-        letter-spacing: 4px;
+        font-size: clamp(2.25rem, 13vw, 2.75rem);
+        letter-spacing: 0.25rem;
+    }
+
+    .button {
+        padding: 0.875rem 1.75rem;
     }
 
     .sections {
         grid-template-columns: 1fr;
+    }
+}
+
+/* очень узкие телефоны (iPhone SE и т.п.) */
+@media (max-width: 360px) {
+    .page {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .nav-link {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.875rem;
+    }
+}
+
+/* горизонтальный телефон: экран низкий, не растягиваем главную на всю высоту */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero {
+        padding: 1.5rem 0;
     }
 }
